@@ -1,18 +1,18 @@
-import { Router } from 'express'
+import { Router, Request, Response, NextFunction } from 'express'
 import strapiService from '../services/strapiService'
 
 const router = Router()
 
-router.get('/', async (req, res, next) => {
+router.get('/', async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const products = await strapiService.getProducts(req.query)
+    const products = await strapiService.getProducts(req.query as Record<string, string>)
     res.json(products)
   } catch (error) {
     next(error)
   }
 })
 
-router.get('/:slug', async (req, res, next) => {
+router.get('/:slug', async (req: Request, res: Response, next: NextFunction) => {
   try {
     const product = await strapiService.getProductBySlug(req.params.slug)
     if (!product) {

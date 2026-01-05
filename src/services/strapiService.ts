@@ -1,5 +1,9 @@
 import axios, { AxiosInstance } from 'axios'
 
+interface ProductFilters {
+  [key: string]: string | number | boolean | undefined
+}
+
 class StrapiService {
   private api: AxiosInstance
 
@@ -12,7 +16,7 @@ class StrapiService {
     })
   }
 
-  async getProducts(filters?: any) {
+  async getProducts(filters?: ProductFilters) {
     const response = await this.api.get('/products', {
       params: {
         populate: '*',

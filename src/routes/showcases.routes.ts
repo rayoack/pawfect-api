@@ -1,9 +1,9 @@
-import { Router } from 'express'
+import { Router, Request, Response, NextFunction } from 'express'
 import strapiService from '../services/strapiService'
 
 const router = Router()
 
-router.get('/:identifier', async (req, res, next) => {
+router.get('/:identifier', async (req: Request, res: Response, next: NextFunction) => {
   try {
     const showcase = await strapiService.getShowcase(req.params.identifier)
     if (!showcase) {
